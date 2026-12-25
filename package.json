@@ -1,0 +1,16 @@
+{
+  "name": "citation-sync-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "인용 법령·논문이 개정되면 내 원고·매뉴얼의 인용 구간을 조문 번호·항/호·수치·기한·주체·시행일 기준으로 대조해 실제로 달라진 인용만 근거 원문과 최소 수정안(전/후 Diff)으로 알리는 인용 동기화 에이전트",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "bench:gate": "node scripts/benchmark.mjs --gate"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

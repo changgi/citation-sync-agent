@@ -1,0 +1,116 @@
+{
+  "schema": "verify-report.v1",
+  "project": "/workspace/repos/citation-sync-agent",
+  "name": "citation-sync-agent",
+  "stack": "other",
+  "started_at": "2026-12-25T21:32:16",
+  "build": [
+    {
+      "command": "node --check engine/triage.js && node --check engine/policy.js && node --check engine/baseline.js && node --check app/app.js && node --check server/server.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.689,
+      "timed_out": false,
+      "ok": true
+    }
+  ],
+  "launch": {
+    "command": "HOST=127.0.0.1 PORT=8787 node server/server.mjs",
+    "health_url": "http://127.0.0.1:8787/api/health",
+    "ready": true,
+    "ready_ms": 234,
+    "last_error": null
+  },
+  "checks": [
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/health",
+      "exit_code": 0,
+      "stdout": "{\"ok\":true,\"service\":\"citation-sync-agent\",\"version\":\"1.0.0\",\"scenarios\":32,\"activeRules\":3}",
+      "stderr": "",
+      "seconds": 0.04,
+      "timed_out": false,
+      "name": "health-ok",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.017,
+      "timed_out": false,
+      "name": "index-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/app/app.js",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.01,
+      "timed_out": false,
+      "name": "app-js-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/scenarios | head -c 40",
+      "exit_code": 0,
+      "stdout": "{\"count\":32,\"scenarios\":[{\"id\":\"R01\",\"ti",
+      "stderr": "",
+      "seconds": 0.011,
+      "timed_out": false,
+      "name": "scenarios-api",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "stdout": "# Subtest: R09 산업안전보건법 — 안전관리자 선임 기준 50인 → 100인\nok 48 - R09 산업안전보건법 — 안전관리자 선임 기준 50인 → 100인\n  ---\n  duration_ms: 0.29533\n  ...\n# Subtest: R10 중대재해처벌법 — 안전보건교육 16시간 → 24시간\nok 49 - R10 중대재해처벌법 — 안전보건교육 16시간 → 24시간\n  ---\n  duration_ms: 0.24177\n  ...\n# Subtest: R11 행정절차법 — 의견제출 기한 10일 이상 → 15일 이상(W4)\nok 50 - R11 행정절차법 — 의견제출 기한 10일 이상 → 15일 이상(W4)\n  ---\n  duration_ms: 0.19297\n  ...\n# Subtest: R12 정보공개법 — 정보공개 결정 기한 10일 → 7일\nok 51 - R12 정보공개법 — 정보공개 결정 기한 10일 → 7일\n  ---\n  duration_ms: 0.15665\n  ...\n# Subtest: R13 민원 처리에 관한 법률 — 처리 기한 14일 → 10일 (차단 시험의 대상)\nok 52 - R13 민원 처리에 관한 법률 — 처리 기한 14일 → 10일 (차단 시험의 대상)\n  ---\n  duration_ms: 0.160311\n  ...\n# Subtest: R14 기록물관리법 — 제출 주체 국가기록원장 → 기록물관리책임자(W5)\nok 53 - R14 기록물관리법 — 제출 주체 국가기록원장 → 기록물관리책임자(W5)\n  ---\n  duration_ms: 0.16416\n  ...\n# Subtest: R15 전자정부법 — 접근성 점검 주체 변경\nok 54 - R15 전자정부법 — 접근성 점검 주체 변경\n  ---\n  duration_ms: 0.15402\n  ...\n# Subtest: R16 공공기관운영법 — 감독 주체 변경 + 참고문헌 단순 표기\nok 55 - R16 공공기관운영법 — 감독 주체 변경 + 참고문헌 단순 표기\n  ---\n  duration_ms: 0.17818\n  ...\n# Subtest: R17 개인정보 보호법 — 수탁자 감독 주체 변경\nok 56 - R17 개인정보 보호법 — 수탁자 감독 주체 변경\n  ---\n  duration_ms: 0.15587\n  ...\n# Subtest: R18 기록물관리법 — 제12조 폐지(W6), 각주·메모는 조용히\nok 57 - R18 기록물관리법 — 제12조 폐지(W6), 각주·메모는 조용히\n  ---\n  duration_ms: 0.18199\n  ...\n# Subtest: R19 정보공개법 — 제8조의2 폐지, 다른 조문 인용은 Q2\nok 58 - R19 정보공개법 — 제8조의2 폐지, 다른 조문 인용은 Q2\n  ---\n  duration_ms: 0.16035\n  ...\n# Subtest: R20 행정절차법 — 제23조의2 폐지 + 참고문헌\nok 59 - R20 행정절차법 — 제23조의2 폐지 + 참고문헌\n  ---\n  duration_ms: 0.16702\n  ...\n# Subtest: R21 복합 — 수치 변경 + 조문 이동 알림 2건, 연혁 각주는 판단 갈림, 편집 메모는 조용히\nok 60 - R21 복합 — 수치 변경 + 조문 이동 알림 2건, 연혁 각주는 판단 갈림, 편집 메모는 조용히\n  ---\n  duration_ms: 0.2479\n  ...\n# Subtest: R21 — 최소 수정안(전/후 Diff)·검증 방법이 알림마다 붙고, 상태 경로와 trace 9단계를 남긴다\nok 61 - R21 — 최소 수정안(전/후 Diff)·검증 방법이 알림마다 붙고, 상태 경로와 trace 9단계를 남긴다\n  ---\n  duration_ms: 0.4617\n  ...\n# Subtest: R21 — 인용 quote 는 서로 달라 exact 규칙 범위를 구분할 수 있다\nok 62 - R21 — 인용 quote 는 서로 달라 exact 규칙 범위를 구분할 수 있다\n  ---\n  duration_ms: 0.20514\n  ...\n# Subtest: R22 복합 — 기한 변경 + 주체 변경 알림 2건\nok 63 - R22 복합 — 기한 변경 + 주체 변경 알림 2건\n  ---\n  duration_ms: 0.22909\n  ...\n# Subtest: R23 복합 — 파기 시점 내용 변경 + 제67조의2 폐지 알림 2건\nok 64 - R23 복합 — 파기 시점 내용 변경 + 제67조의2 폐지 알림 2건\n  ---\n  duration_ms: 0.216401\n  ...\n# Subtest: R24 정비 개정 — 오탈자·띄어쓰기 정비뿐이면 4건 모두 조용히(Q1)\nok 65 - R24 정비 개정 — 오탈자·띄어쓰기 정비뿐이면 4건 모두 조용히(Q1)\n  ---\n  duration_ms: 0.23342\n  ...\n# Subtest: R25 입법예고 초안 — 시행 전 예고만 된 미확정 초안은 모두 조용히(Q3)\nok 66 - R25 입법예고 초안 — 시행 전 예고만 된 미확정 초안은 모두 조용히(Q3)\n  ---\n  duration_ms: 0.22554\n  ...\n# Subtest: R26 인용하지 않은 다른 조문 — 개정이 있어도 내 인용 조문이 아니면 Q2\nok 67 - R26 인용하지 않은 다른 조문 — 개정이 있어도 내 인용 조문이 아니면 Q2\n  ---\n  duration_ms: 0.2021\n  ...\n# Subtest: R27 이미 최신 문구 반영 — 4건 모두 already_updated(Q4)\nok 68 - R27 이미 최신 문구 반영 — 4건 모두 already_updated(Q4)\n  ---\n  duration_ms: 0.21721\n  ...\n# Subtest: R28 각주·참고문헌 단순 표기 — 본문 인용 아닌 각주·참고문헌은 Q5\nok 69 - R28 각주·참고문헌 단순 표기 — 본문 인용 아닌 각주·참고문헌은 Q5\n  ---\n  duration_ms: 0.22048\n  ...\n# Subtest: R29 부칙 유예 조항 — 판단 갈림 grace_clause(G1)\nok 70 - R29 부칙 유예 조항 — 판단 갈림 grace_clause(G1)\n  ---\n  duration_ms: 0.239171\n  ...\n# Subtest: R30 부칙 유예 조항 — 이미 15년으로 갱신한 인용은 조용히(Q4)\nok 71 - R30 부칙 유예 조항 — 이미 15년으로 갱신한 인용은 조용히(Q4)\n  ---\n  duration_ms: 0.22085\n  ...\n# Subtest: R31 단순 용어 순화 — 판단 갈림 terminology_soft(G1)\nok 72 - R31 단순 용어 순화 — 판단 갈림 terminology_soft(G1)\n  ---\n  duration_ms: 0.20449\n  ...\n# Subtest: R32 조문 통폐합 — 판단 갈림 consolidation(G1)\nok 73 - R32 조문 통폐합 — 판단 갈림 consolidation(G1)\n  ---\n  duration_ms: 0.29177\n  ...\n# Subtest: 해석·적용 범위 미묘 — ad hoc 입력에서도 scope_ambiguous 판단 갈림으로 분류\nok 74 - 해석·적용 범위 미묘 — ad hoc 입력에서도 scope_ambiguous 판단 갈림으로 분류\n  ---\n  duration_ms: 0.30048\n  ...\n# Subtest: 전체 코퍼스 — 에이전트 기본 규칙으로 정답 26건을 모두 잡는다(미탐 0)\nok 75 - 전체 코퍼스 — 에이전트 기본 규칙으로 정답 26건을 모두 잡는다(미탐 0)\n  ---\n  duration_ms: 4.536024\n  ...\n# Subtest: ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\nok 76 - ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\n  ---\n  duration_ms: 0.39035\n  ...\n1..76\n# tests 76\n# suites 0\n# pass 76\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 378.208741\n",
+      "stderr": "",
+      "seconds": 0.829,
+      "timed_out": false,
+      "name": "unit-tests",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "node scripts/benchmark.mjs --gate --no-write",
+      "exit_code": 0,
+      "stdout": "\nbenchmark repeat 7 (--no-write: reports/ 그대로)\nPASS  agentLearned recall == 1\nPASS  agentLearned precision >= 0.95\nPASS  agentLearned F1 > baseline F1 + 0.25\nPASS  agentLearned F1 > agentBase F1 (학습 효과)\nPASS  baseline has misses (baseline < agent)\nPASS  learning: 3 accepted, 1 blocked\n",
+      "stderr": "",
+      "seconds": 0.103,
+      "timed_out": false,
+      "name": "benchmark-gate",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "exit_code": 0,
+      "stdout": "문서-수치 대조: 58/58 통과 · 어긋남 0\n",
+      "stderr": "",
+      "seconds": 0.044,
+      "timed_out": false,
+      "name": "doc-sync",
+      "ok": true,
+      "why": "ok"
+    }
+  ],
+  "budgets": {
+    "ready_ms": {
+      "limit": 1500,
+      "measured": 234,
+      "ok": true
+    }
+  },
+  "unmeasured_budgets": [
+    "ci_p90_minutes"
+  ],
+  "verdict": "PASS",
+  "seconds": 1.98
+}
