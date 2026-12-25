@@ -17,7 +17,7 @@
 | 문서-수치 대조 | **58 / 58** 통과 · 어긋남 0 | `python3 scripts/verify_doc_sync.py --gate` |
 | AI 티 정적 스캔 (`slop_scan.py`) | 파일 11 · **fail 0 · warn 0 · info 0** (신호 0) | `python3 …/scripts/slop_scan.py check --path .` |
 | UI Craft 감사 (`audit_ui_craft.py`, 로컬 · 라이브) | **100.0 A+** · core 6/6 · extended 9/9 · release gate ok (failed 0 · warned 0) | 로컬 `--url http://127.0.0.1:8787/` (`docs/ui-craft-local.json`) · 라이브 `--url https://changgi.github.io/citation-sync-agent/` (`docs/ui-craft-live.json`) |
-| GitHub Actions CI | **success** — run `51786097341` (커밋 `447055c`, 잡 14초 · 전체 25초) | https://github.com/changgi/citation-sync-agent/actions/runs/51786097341 |
+| GitHub Actions CI | **success** — run `51786097341` (커밋 `447055c`, 잡 14초 · 전체 25초) · `51786420795` (`74b23ae`) | https://github.com/changgi/citation-sync-agent/actions/runs/51786097341 |
 | GitHub Pages | **success** — pages build `51785829096` (`f9aadc8`) · `51786094405` (`447055c`) · 라이브 `/` **200**, 14,753 B · `/app/app.js` 200 · `/reports/benchmark.js` 200 · og-cover 200 | https://changgi.github.io/citation-sync-agent/ |
 
 ## 2. 벤치마크 실측 (7회 반복 평균 · 시스템당 224회 실행)
@@ -64,7 +64,7 @@ E2E 가 실제 Chromium 으로 같은 흐름을 몰았다: R21 참고용 연혁 
 ## 5. 저장소 · 커밋 · 배포
 
 - 저장소: https://github.com/changgi/citation-sync-agent (public, MIT)
-- 커밋: `f9aadc8` v1.0.0 (48파일, 워크플로 제외) → `447055c` Add CI workflow (웹 편집기 — `.github/workflows/ci.yml`, 62줄) → 증빙 통합 커밋(EVIDENCE.md)
+- 커밋: `f9aadc8` v1.0.0 (48파일, 워크플로 제외) → `447055c` Add CI workflow (웹 편집기 — `.github/workflows/ci.yml`, 62줄) → `74b23ae` 실측 증빙 통합 (EVIDENCE.md) → 라이브 E2E·ui-craft 실측 결과 추가
 - CI: `.github/workflows/ci.yml` — 구문 검사 → `npm test`(76) → `node scripts/benchmark.mjs --gate --no-write` → `python3 scripts/verify_doc_sync.py --gate` → 서버 `/api/health`·`/`·`/app/app.js` 200·`/api/scenarios`. run `51786097341` (`447055c`) **success** (잡 14초 · 전체 25초).
 - Pages: `main` / `/ (root)` (Deploy from a branch) — pages build `51785829096` (`f9aadc8`) · `51786094405` (`447055c`) **success** 후 라이브 200(14,753 B). 라이브 E2E 37/37 통과(같은 Chromium, GitHub Pages 대상). 라이브 `audit_ui_craft.py` 100.0 A+ (failed 0 · warned 0).
 - `agentic-repo-standard` 구성: `docs/PRODUCT.md` · `DESIGN.md` · `docs/SECURITY.md` · `.claude/skills/verify/SKILL.md` + `verify.recipe.json` · `docs/WEEKLY_MAINTENANCE.md` · `AGENTS.md` 절. lint 10/10 게이트 100.0, run 7/7 체크 PASS(기동 234ms, `ci_p90_minutes` 는 못 잼 N/A).
@@ -72,7 +72,7 @@ E2E 가 실제 Chromium 으로 같은 흐름을 몰았다: R21 참고용 연혁 
 ## 6. Google Drive 백업
 
 - `peacle`(폴더 `17Bdq5_KlIoiXu69X8JAibyOWtTWMZ8dL`) 아래 `2026_타산지석6호_citation-sync-agent_20261225` 폴더(폴더 `1zkt3S8Q6d8nwc2nywLt0jsZ8sK1xOXVM`, https://drive.google.com/drive/folders/1zkt3S8Q6d8nwc2nywLt0jsZ8sK1xOXVM).
-- 업로드 12파일: `citation-sync-agent_20261225.zip`(저장소 원문 50파일 + 스크린샷 + 실측), `BENCHMARK_REPORT.md`, `EVIDENCE.md`, `README.md`, `benchmark.json`, 대표 스크린샷 7장(01·02·04·05·06·08·og-cover).
+- 업로드 12파일: `citation-sync-agent_20261225.zip`(저장소 원문 52파일 + 스크린샷 + 실측), `BENCHMARK_REPORT.md`, `EVIDENCE.md`, `README.md`, `benchmark.json`, 대표 스크린샷 7장(01·02·04·05·06·08·og-cover).
 
 ## 7. 확인하지 못한 것 · 경계
 
